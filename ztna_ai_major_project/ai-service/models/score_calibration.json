@@ -1,0 +1,17 @@
+{
+  "method": "validation_percentile_min_max_clipped",
+  "lower_percentile_description": "5th percentile of validation benign raw anomaly scores",
+  "upper_percentile_description": "99th percentile of all validation raw anomaly scores",
+  "lower_bound": 0.32811998,
+  "upper_bound": 0.71522244,
+  "anomaly_classification_threshold": 0.23,
+  "validation_metrics": {
+    "threshold": 0.23,
+    "precision": 0.0379,
+    "recall": 0.6716,
+    "f1_score": 0.0717,
+    "false_positive_rate": 0.3342,
+    "roc_auc": 0.6567
+  },
+  "note": "Normalized score is an anomaly indicator in [0, 1], not a calibrated attack probability."
+}

@@ -1,0 +1,162 @@
+{
+  "created_at": "2026-12-05T18:29:38.150870+00:00",
+  "dataset_dir": "D:\\ZTNAmajorProject\\Datasets",
+  "splitting_strategy": "source_day_disjoint_with_cross_partition_feature_deduplication",
+  "feature_order": [
+    "flow_duration",
+    "total_fwd_packets",
+    "flow_bytes_s",
+    "packet_length_mean"
+  ],
+  "feature_units": {
+    "flow_duration": "microseconds",
+    "total_fwd_packets": "packets",
+    "flow_bytes_s": "bytes/second",
+    "packet_length_mean": "bytes"
+  },
+  "train_non_benign_excluded": 0,
+  "file_stats": {
+    "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": {
+      "raw_rows": 225745,
+      "missing_or_nan_rows": 4,
+      "infinite_rows": 30,
+      "negative_invalid_rows": 2,
+      "clean_rows": 225709,
+      "assigned_partition": "replay"
+    },
+    "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": {
+      "raw_rows": 286467,
+      "missing_or_nan_rows": 15,
+      "infinite_rows": 356,
+      "negative_invalid_rows": 36,
+      "clean_rows": 286060,
+      "assigned_partition": "test"
+    },
+    "Friday-WorkingHours-Morning.pcap_ISCX.csv": {
+      "raw_rows": 191033,
+      "missing_or_nan_rows": 28,
+      "infinite_rows": 94,
+      "negative_invalid_rows": 9,
+      "clean_rows": 190902,
+      "assigned_partition": "val"
+    },
+    "Monday-WorkingHours.pcap_ISCX.csv": {
+      "raw_rows": 529918,
+      "missing_or_nan_rows": 64,
+      "infinite_rows": 373,
+      "negative_invalid_rows": 15,
+      "clean_rows": 529466,
+      "assigned_partition": "train"
+    },
+    "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": {
+      "raw_rows": 288602,
+      "missing_or_nan_rows": 18,
+      "infinite_rows": 189,
+      "negative_invalid_rows": 4,
+      "clean_rows": 288391,
+      "assigned_partition": "test"
+    },
+    "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": {
+      "raw_rows": 170366,
+      "missing_or_nan_rows": 20,
+      "infinite_rows": 115,
+      "negative_invalid_rows": 11,
+      "clean_rows": 170220,
+      "assigned_partition": "val"
+    },
+    "Tuesday-WorkingHours.pcap_ISCX.csv": {
+      "raw_rows": 445909,
+      "missing_or_nan_rows": 201,
+      "infinite_rows": 63,
+      "negative_invalid_rows": 17,
+      "clean_rows": 445628,
+      "assigned_partition": "val"
+    },
+    "Wednesday-workingHours.pcap_ISCX.csv": {
+      "raw_rows": 692703,
+      "missing_or_nan_rows": 1008,
+      "infinite_rows": 289,
+      "negative_invalid_rows": 21,
+      "clean_rows": 691385,
+      "assigned_partition": "test"
+    }
+  },
+  "partitions": {
+    "train": {
+      "rows": 369607,
+      "benign_rows": 369607,
+      "attack_rows": 0,
+      "within_partition_duplicates_removed": 159859,
+      "cross_partition_overlap_removed": 0,
+      "label_distribution": {
+        "BENIGN": 369607
+      },
+      "source_files": [
+        "Monday-WorkingHours.pcap_ISCX.csv"
+      ]
+    },
+    "val": {
+      "rows": 548628,
+      "benign_rows": 538084,
+      "attack_rows": 10544,
+      "within_partition_duplicates_removed": 247166,
+      "cross_partition_overlap_removed": 10956,
+      "label_distribution": {
+        "BENIGN": 538084,
+        "FTP-Patator": 4248,
+        "SSH-Patator": 2999,
+        "Web Attack \ufffd Brute Force": 1359,
+        "Bot": 1297,
+        "Web Attack \ufffd XSS": 628,
+        "Web Attack \ufffd Sql Injection": 13
+      },
+      "source_files": [
+        "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+        "Tuesday-WorkingHours.pcap_ISCX.csv"
+      ]
+    },
+    "test": {
+      "rows": 691549,
+      "benign_rows": 504767,
+      "attack_rows": 186782,
+      "within_partition_duplicates_removed": 528666,
+      "cross_partition_overlap_removed": 45621,
+      "label_distribution": {
+        "BENIGN": 504767,
+        "DoS Hulk": 165106,
+        "DoS GoldenEye": 10233,
+        "DoS Slowhttptest": 5159,
+        "DoS slowloris": 4860,
+        "PortScan": 1378,
+        "Infiltration": 35,
+        "Heartbleed": 11
+      },
+      "source_files": [
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+        "Wednesday-workingHours.pcap_ISCX.csv"
+      ]
+    },
+    "replay": {
+      "rows": 10000,
+      "benign_rows": 5000,
+      "attack_rows": 5000,
+      "within_partition_duplicates_removed": 16456,
+      "cross_partition_overlap_removed": 10667,
+      "label_distribution": {
+        "DDoS": 5000,
+        "BENIGN": 5000
+      },
+      "source_files": [
+        "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv"
+      ]
+    }
+  },
+  "saved_files": {
+    "train": "D:\\ZTNAmajorProject\\ztna_ai_major_project\\ai-service\\dataset\\processed\\train.csv",
+    "val": "D:\\ZTNAmajorProject\\ztna_ai_major_project\\ai-service\\dataset\\processed\\val.csv",
+    "test": "D:\\ZTNAmajorProject\\ztna_ai_major_project\\ai-service\\dataset\\processed\\test.csv",
+    "replay": "D:\\ZTNAmajorProject\\ztna_ai_major_project\\ai-service\\dataset\\processed\\replay.csv"
+  }
+}

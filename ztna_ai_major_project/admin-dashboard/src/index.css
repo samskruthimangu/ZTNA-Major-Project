@@ -1,0 +1,202 @@
+:root {
+  color-scheme: dark;
+  --bg: #050a14;
+  --panel: #0b1324;
+  --panel-alt: #0f1a30;
+  --border: #1b2a47;
+  --text: #e2e8f0;
+  --muted: #8b9bb4;
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34, 211, 238, 0.14);
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #f43f5e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top right, #0c1c38 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.soc-shell {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+.soc-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+.soc-title {
+  color: var(--cyan);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.soc-subtitle {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.summary-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--cyan);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.summary-card.allow { border-top-color: var(--green); }
+.summary-card.challenge { border-top-color: var(--amber); }
+.summary-card.deny { border-top-color: var(--red); }
+
+.summary-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+.summary-value {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.tab-btn.active {
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.panel-heading {
+  color: var(--cyan);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin: 0 0 14px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+th {
+  text-align: left;
+  color: var(--cyan);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 8px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+td {
+  padding: 9px 8px;
+  border-bottom: 1px solid rgba(27, 42, 71, 0.6);
+  vertical-align: middle;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-ALLOW, .badge-ACTIVE { background: rgba(16, 185, 129, 0.18); color: var(--green); }
+.badge-CHALLENGE, .badge-MEDIUM { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+.badge-DENY, .badge-REVOKED, .badge-CRITICAL, .badge-HIGH { background: rgba(244, 63, 94, 0.18); color: var(--red); }
+.badge-STOPPED, .badge-EXPIRED { background: rgba(139, 155, 180, 0.18); color: var(--muted); }
+
+.btn {
+  background: var(--cyan);
+  color: #06283d;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+.btn-danger { background: var(--red); color: white; }
+.btn-secondary { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.input, select {
+  background: #070e1c;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+.split-2 {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 1050px) {
+  .split-2 { grid-template-columns: 1fr; }
+}

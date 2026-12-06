@@ -1,0 +1,14 @@
+# Ignore the root Datasets folder
+Datasets/
+
+# Root-level caches & environments
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secrets & OS clutter
+.env
+*.env.local
+.DS_Store
+Thumbs.db

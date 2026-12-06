@@ -1,0 +1,26 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node.js
+node_modules/
+dist/
+build/
+.vite/
+
+# Environment & secrets
+.env
+*.env.local
+
+# Generated logs / temporary files
+*.log
+*.tmp
+logs/
+tmp/
+.pids/
+
+# Raw datasets (kept outside deliverable or in Datasets/)
+ai-service/dataset/raw/*.csv

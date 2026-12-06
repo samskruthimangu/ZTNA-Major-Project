@@ -1,0 +1,25 @@
+{
+  "model_version": "1.0.0",
+  "combined_risk_formula": "R = A + (1 - A) * C",
+  "access_policy_thresholds": {
+    "allow_below": 0.4,
+    "challenge_below": 0.7,
+    "deny_at_or_above": 0.7
+  },
+  "contextual_weights": {
+    "request_frequency": 0.3,
+    "failed_auth_attempts": 0.25,
+    "failed_mfa_attempts": 0.25,
+    "unfamiliar_device": 0.1,
+    "ip_change": 0.1
+  },
+  "contextual_limits": {
+    "window_seconds": 10,
+    "req_freq_low": 5,
+    "req_freq_high": 25,
+    "failed_auth_saturation": 3,
+    "failed_mfa_saturation": 3
+  },
+  "telemetry_freshness_seconds": 120,
+  "step_up_mfa_validity_seconds": 300
+}

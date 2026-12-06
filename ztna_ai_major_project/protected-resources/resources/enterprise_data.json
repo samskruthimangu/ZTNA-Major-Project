@@ -1,0 +1,47 @@
+[
+  {
+    "id": "employee-handbook",
+    "title": "Enterprise Security & Zero Trust Handbook",
+    "category": "Policy Document",
+    "classification": "INTERNAL",
+    "allowedRoles": ["EMPLOYEE", "MANAGER", "ADMIN"],
+    "summary": "Core employee security guidelines, MFA usage standards, and acceptable use policies.",
+    "content": {
+      "documentCode": "SEC-POL-2026-01",
+      "effectiveDate": "2026-01-15",
+      "sections": [
+        "1. All enterprise applications require continuous Zero Trust verification.",
+        "2. Hardware or TOTP multi-factor authentication is mandatory for medium-risk step-up challenges.",
+        "3. Suspicious network behaviour or session anomalies result in immediate session revocation."
+      ]
+    }
+  },
+  {
+    "id": "department-q4-report",
+    "title": "Engineering Department Q4 Operations Report",
+    "category": "Department Report",
+    "classification": "CONFIDENTIAL",
+    "allowedRoles": ["MANAGER", "ADMIN"],
+    "summary": "Quarterly infrastructure reliability, incident response times, and capacity metrics.",
+    "content": {
+      "documentCode": "OPS-RPT-Q4",
+      "uptimePercent": 99.94,
+      "meanTimeToContainMinutes": 4.2,
+      "notes": "Zero Trust gateway rollout reduced lateral movement exposure across internal services."
+    }
+  },
+  {
+    "id": "internal-audit-ledger",
+    "title": "Internal Vendor & Access Control Ledger",
+    "category": "Business Record",
+    "classification": "RESTRICTED",
+    "allowedRoles": ["ADMIN"],
+    "summary": "Restricted administrative ledger of privileged service accounts and vendor integrations.",
+    "content": {
+      "documentCode": "ADM-LDG-09",
+      "activeVendors": 14,
+      "lastAuditStatus": "COMPLIANT",
+      "notes": "Access strictly limited to verified ADMIN sessions with low risk posture."
+    }
+  }
+]

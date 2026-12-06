@@ -1,0 +1,26 @@
+{
+  "evaluated_at": "2026-12-03T19:47:55.558369+00:00",
+  "sample_size": 200,
+  "benign_samples": 100,
+  "suspicious_samples": 100,
+  "summary": {
+    "baseline_static_rbac": {
+      "legitimate_access_success_rate": 1.0,
+      "suspicious_access_allowed_rate": 1.0,
+      "suspicious_access_restricted_rate": 0.0,
+      "false_restriction_rate": 0.0,
+      "mfa_challenge_frequency": 0.0,
+      "note": "Baseline mode grants access solely on valid JWT, session, and RBAC."
+    },
+    "proposed_ai_ztna": {
+      "legitimate_access_success_rate": 0.7,
+      "suspicious_access_allowed_rate": 0.47,
+      "suspicious_access_restricted_rate": 0.53,
+      "false_restriction_rate": 0.3,
+      "mfa_challenge_frequency": 0.035,
+      "avg_decision_latency_ms": 33.569,
+      "p95_decision_latency_ms": 36.988,
+      "containment_model": "Immediate synchronous DENY/CHALLENGE + session revocation on DENY"
+    }
+  }
+}

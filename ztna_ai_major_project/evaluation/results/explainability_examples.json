@@ -1,0 +1,196 @@
+{
+  "ALLOW_EXAMPLE": {
+    "request_id": "exp-allow_example",
+    "session_id": "exp-sess-1",
+    "raw_anomaly_score": 0.351545,
+    "normalized_anomaly_indicator": 0.0605,
+    "contextual_risk": 0.0,
+    "overall_risk_score": 0.0605,
+    "risk_level": "LOW",
+    "recommended_decision": "ALLOW",
+    "decision_reasons": [
+      "Network-flow anomaly indicator within normal range (0.061)",
+      "Sensitivity: packet_length_mean=6.0 contributed +0.035 vs benign median (73.8)",
+      "Sensitivity: total_fwd_packets=3.0 contributed +0.021 vs benign median (2.0)"
+    ],
+    "explanation": {
+      "explanation_type": "sensitivity_based_not_causal",
+      "contextual_contributions": {
+        "request_frequency": 0.0,
+        "failed_auth_attempts": 0.0,
+        "failed_mfa_attempts": 0.0,
+        "unfamiliar_device": 0.0,
+        "ip_change": 0.0
+      },
+      "risk_increasing_factors": [],
+      "feature_sensitivity": [
+        {
+          "feature": "flow_duration",
+          "observed_value": 32033.0,
+          "benign_reference_value": 92190.0,
+          "score_without_feature_deviation": 0.061,
+          "score_delta": -0.0005
+        },
+        {
+          "feature": "total_fwd_packets",
+          "observed_value": 3.0,
+          "benign_reference_value": 2.0,
+          "score_without_feature_deviation": 0.0393,
+          "score_delta": 0.0212
+        },
+        {
+          "feature": "flow_bytes_s",
+          "observed_value": 749.2274,
+          "benign_reference_value": 3662.295,
+          "score_without_feature_deviation": 0.0656,
+          "score_delta": -0.0051
+        },
+        {
+          "feature": "packet_length_mean",
+          "observed_value": 6.0,
+          "benign_reference_value": 73.8,
+          "score_without_feature_deviation": 0.0259,
+          "score_delta": 0.0346
+        }
+      ]
+    },
+    "model_version": "1.0.0",
+    "inference_latency_ms": 41.329
+  },
+  "CHALLENGE_EXAMPLE": {
+    "request_id": "exp-challenge_example",
+    "session_id": "exp-sess-1",
+    "raw_anomaly_score": 0.351545,
+    "normalized_anomaly_indicator": 0.0605,
+    "contextual_risk": 0.6217,
+    "overall_risk_score": 0.6446,
+    "risk_level": "MEDIUM",
+    "recommended_decision": "CHALLENGE",
+    "decision_reasons": [
+      "Network-flow anomaly indicator within normal range (0.061)",
+      "Elevated request frequency (22 reqs in 10s window)",
+      "Recent failed authentication attempts (2)",
+      "Unfamiliar application-level device identifier",
+      "Observed IP address changed during session",
+      "Sensitivity: packet_length_mean=6.0 contributed +0.035 vs benign median (73.8)",
+      "Sensitivity: total_fwd_packets=3.0 contributed +0.021 vs benign median (2.0)"
+    ],
+    "explanation": {
+      "explanation_type": "sensitivity_based_not_causal",
+      "contextual_contributions": {
+        "request_frequency": 0.255,
+        "failed_auth_attempts": 0.1667,
+        "failed_mfa_attempts": 0.0,
+        "unfamiliar_device": 0.1,
+        "ip_change": 0.1
+      },
+      "risk_increasing_factors": [
+        "Elevated request frequency (22 reqs in 10s window)",
+        "Recent failed authentication attempts (2)",
+        "Unfamiliar application-level device identifier",
+        "Observed IP address changed during session"
+      ],
+      "feature_sensitivity": [
+        {
+          "feature": "flow_duration",
+          "observed_value": 32033.0,
+          "benign_reference_value": 92190.0,
+          "score_without_feature_deviation": 0.061,
+          "score_delta": -0.0005
+        },
+        {
+          "feature": "total_fwd_packets",
+          "observed_value": 3.0,
+          "benign_reference_value": 2.0,
+          "score_without_feature_deviation": 0.0393,
+          "score_delta": 0.0212
+        },
+        {
+          "feature": "flow_bytes_s",
+          "observed_value": 749.2274,
+          "benign_reference_value": 3662.295,
+          "score_without_feature_deviation": 0.0656,
+          "score_delta": -0.0051
+        },
+        {
+          "feature": "packet_length_mean",
+          "observed_value": 6.0,
+          "benign_reference_value": 73.8,
+          "score_without_feature_deviation": 0.0259,
+          "score_delta": 0.0346
+        }
+      ]
+    },
+    "model_version": "1.0.0",
+    "inference_latency_ms": 30.809
+  },
+  "DENY_EXAMPLE": {
+    "request_id": "exp-deny_example",
+    "session_id": "exp-sess-1",
+    "raw_anomaly_score": 0.401343,
+    "normalized_anomaly_indicator": 0.1892,
+    "contextual_risk": 0.75,
+    "overall_risk_score": 0.7973,
+    "risk_level": "HIGH",
+    "recommended_decision": "DENY",
+    "decision_reasons": [
+      "Network-flow anomaly indicator within normal range (0.189)",
+      "Elevated request frequency (30 reqs in 10s window)",
+      "Recent failed authentication attempts (2)",
+      "Recent failed MFA attempts (1)",
+      "Unfamiliar application-level device identifier",
+      "Observed IP address changed during session",
+      "Sensitivity: flow_duration=7727839.0 contributed +0.099 vs benign median (92190.0)",
+      "Sensitivity: packet_length_mean=6.0 contributed +0.051 vs benign median (73.8)"
+    ],
+    "explanation": {
+      "explanation_type": "sensitivity_based_not_causal",
+      "contextual_contributions": {
+        "request_frequency": 0.3,
+        "failed_auth_attempts": 0.1667,
+        "failed_mfa_attempts": 0.0833,
+        "unfamiliar_device": 0.1,
+        "ip_change": 0.1
+      },
+      "risk_increasing_factors": [
+        "Elevated request frequency (30 reqs in 10s window)",
+        "Recent failed authentication attempts (2)",
+        "Recent failed MFA attempts (1)",
+        "Unfamiliar application-level device identifier",
+        "Observed IP address changed during session"
+      ],
+      "feature_sensitivity": [
+        {
+          "feature": "flow_duration",
+          "observed_value": 7727839.0,
+          "benign_reference_value": 92190.0,
+          "score_without_feature_deviation": 0.0905,
+          "score_delta": 0.0987
+        },
+        {
+          "feature": "total_fwd_packets",
+          "observed_value": 5.0,
+          "benign_reference_value": 2.0,
+          "score_without_feature_deviation": 0.1524,
+          "score_delta": 0.0368
+        },
+        {
+          "feature": "flow_bytes_s",
+          "observed_value": 3.8821,
+          "benign_reference_value": 3662.295,
+          "score_without_feature_deviation": 0.2141,
+          "score_delta": -0.0249
+        },
+        {
+          "feature": "packet_length_mean",
+          "observed_value": 6.0,
+          "benign_reference_value": 73.8,
+          "score_without_feature_deviation": 0.1378,
+          "score_delta": 0.0513
+        }
+      ]
+    },
+    "model_version": "1.0.0",
+    "inference_latency_ms": 31.75
+  }
+}

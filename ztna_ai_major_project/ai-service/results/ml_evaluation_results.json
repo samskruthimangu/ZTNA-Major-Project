@@ -1,0 +1,36 @@
+{
+  "evaluated_at": "2026-12-05T18:31:28.103463+00:00",
+  "model_version": "1.0.0",
+  "dataset_partition": "test.csv (untouched held-out days)",
+  "test_records": 691549,
+  "benign_records": 504767,
+  "attack_records": 186782,
+  "anomaly_classification_threshold": 0.23,
+  "metrics": {
+    "accuracy": 0.7425,
+    "precision": 0.5128,
+    "recall": 0.9325,
+    "f1_score": 0.6617,
+    "false_positive_rate": 0.3278,
+    "false_negative_rate": 0.0675,
+    "roc_auc": 0.9177
+  },
+  "confusion_matrix": {
+    "tn": 339320,
+    "fp": 165447,
+    "fn": 12616,
+    "tp": 174166
+  },
+  "score_distribution_summary": {
+    "benign_mean": 0.2077,
+    "benign_p95": 0.722,
+    "attack_mean": 0.7254,
+    "attack_p50": 0.7951
+  },
+  "inference_latency": {
+    "batch_total_seconds": 3.0422,
+    "single_record_mean_ms": 5.532,
+    "single_record_p95_ms": 6.713
+  },
+  "protocol_note": "Labels were used exclusively for offline metric computation on untouched test.csv. Threshold and calibration bounds were fixed from val.csv prior to test evaluation."
+}
