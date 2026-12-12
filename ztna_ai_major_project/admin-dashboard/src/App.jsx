@@ -19,6 +19,7 @@ export default function App() {
     deniedCount: 0,
   });
   const [auditLogs, setAuditLogs] = useState([]);
+  const [liveLogs, setLiveLogs] = useState([]);
   const [alerts, setAlerts] = useState([]);
   const [sessions, setSessions] = useState([]);
   const [assignments, setAssignments] = useState([]);
@@ -62,6 +63,10 @@ export default function App() {
         setAuditLogs((prev) => {
           if (prev.some((item) => item.eventId === audit.eventId)) return prev;
           return [audit, ...prev].slice(0, 200);
+        });
+        setLiveLogs((prev) => {
+          if (prev.some((item) => item.eventId === audit.eventId)) return prev;
+          return [audit, ...prev].slice(0, 50);
         });
       }
     });
@@ -121,6 +126,7 @@ export default function App() {
       setAdminUser(meRes.data.user);
       setCounters(ovRes.data.counters || {});
       setAuditLogs(ovRes.data.auditLogs || []);
+      setLiveLogs(ovRes.data.auditLogs || []);
       setAlerts(ovRes.data.alerts || []);
       setSessions(ovRes.data.sessions || []);
       setAssignments(ovRes.data.assignments || []);
@@ -325,7 +331,21 @@ export default function App() {
       {activeTab === 'live' && (
         <div className="split-2">
           <div className="panel">
-            <h3 className="panel-heading">Live Connection Stream</h3>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+              <h3 className="panel-heading" style={{ margin: 0 }}>Live Connection Stream</h3>
+              <button
+                className="btn btn-secondary"
+                style={{ padding: '4px 12px', fontSize: '0.8rem' }}
+                disabled={liveLogs.length === 0}
+                onClick={() => {
+                  if (window.confirm('Clear displayed live connection logs? Permanent audit history in the database will not be affected.')) {
+                    setLiveLogs([]);
+                  }
+                }}
+              >
+                Clear Logs
+              </button>
+            </div>
             <div style={{ overflowX: 'auto' }}>
               <table>
                 <thead>
@@ -340,7 +360,7 @@ export default function App() {
                   </tr>
                 </thead>
                 <tbody>
-                  {auditLogs.slice(0, 25).map((log) => (
+                  {liveLogs.slice(0, 25).map((log) => (
                     <tr key={log.eventId}>
                       <td>{new Date(log.timestamp).toLocaleTimeString()}</td>
                       <td>{log.username}</td>
@@ -561,17 +581,98 @@ export default function App() {
           </table>
 
           {selectedAudit && (
-            <div className="panel" style={{ marginTop: 16, background: 'var(--panel-alt)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h4 style={{ margin: 0, color: 'var(--cyan)' }}>Decision Explanation ({selectedAudit.requestId})</h4>
-                <button className="btn btn-secondary" onClick={() => setSelectedAudit(null)}>Close</button>
+            <div
+              onClick={() => setSelectedAudit(null)}
+              style={{
+                position: 'fixed',
+                inset: 0,
+                background: 'rgba(2, 6, 23, 0.78)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 20,
+                zIndex: 1000,
+              }}
+            >
+              <div
+                className="panel"
+                onClick={(e) => e.stopPropagation()}
+                style={{
+                  width: '100%',
+                  maxWidth: 720,
+                  maxHeight: '85vh',
+                  overflowY: 'auto',
+                  background: 'var(--panel)',
+                  border: '1px solid var(--border)',
+                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+                  <h4 style={{ margin: 0, color: 'var(--cyan)' }}>
+                    Audit Record Details {selectedAudit.requestId ? `(${selectedAudit.requestId})` : ''}
+                  </h4>
+                  <button className="btn btn-secondary" onClick={() => setSelectedAudit(null)}>Close</button>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginBottom: 16 }}>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>TIMESTAMP</div>
+                    <div>{new Date(selectedAudit.timestamp).toLocaleString()}</div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>USER</div>
+                    <div>{selectedAudit.username}</div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>ENDPOINT</div>
+                    <div><code>{selectedAudit.endpoint}</code></div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>TELEMETRY</div>
+                    <div>{selectedAudit.replayRecordId || selectedAudit.telemetrySource || 'N/A'}</div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>ANOMALY (A)</div>
+                    <div>
+                      {selectedAudit.normalizedAnomalyIndicator !== null && selectedAudit.normalizedAnomalyIndicator !== undefined
+                        ? selectedAudit.normalizedAnomalyIndicator.toFixed(3)
+                        : '-'}
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>CONTEXTUAL RISK (C)</div>
+                    <div>
+                      {selectedAudit.contextualRisk !== null && selectedAudit.contextualRisk !== undefined
+                        ? selectedAudit.contextualRisk.toFixed(3)
+                        : '-'}
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>OVERALL RISK (R)</div>
+                    <div>
+                      {selectedAudit.overallRiskScore !== null && selectedAudit.overallRiskScore !== undefined
+                        ? selectedAudit.overallRiskScore.toFixed(3)
+                        : '-'}
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>POLICY DECISION</div>
+                    <div>
+                      <span className={`badge badge-${selectedAudit.enforcedPolicyAction}`}>
+                        {selectedAudit.enforcedPolicyAction}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ fontSize: '0.75rem', color: 'var(--muted)', marginBottom: 6 }}>DECISION REASONS &amp; EXPLANATION</div>
+                <pre style={{ background: '#050a14', padding: 12, borderRadius: 6, overflowX: 'auto', fontSize: '0.8rem', margin: 0 }}>
+                  {JSON.stringify({
+                    reasons: selectedAudit.decisionReasons,
+                    explanation: selectedAudit.explanation,
+                  }, null, 2)}
+                </pre>
               </div>
-              <pre style={{ background: '#050a14', padding: 12, borderRadius: 6, overflowX: 'auto', fontSize: '0.8rem' }}>
-                {JSON.stringify({
-                  reasons: selectedAudit.decisionReasons,
-                  explanation: selectedAudit.explanation,
-                }, null, 2)}
-              </pre>
             </div>
           )}
         </div>

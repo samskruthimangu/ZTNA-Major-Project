@@ -146,8 +146,8 @@ export default function App() {
       setActiveResource(res.data);
       setStatusBanner({
         type: 'success',
-        title: 'Access Allowed (HTTP 200)',
-        message: `Risk score: ${Number(res.data.riskScore || 0).toFixed(3)} — Policy: ${res.data.policyAction}`,
+        title: 'Access Allowed',
+        message: 'Access successfully granted.',
       });
       await loadSessionAndResources();
     } catch (err) {
@@ -163,14 +163,14 @@ export default function App() {
         });
         setStatusBanner({
           type: 'warn',
-          title: 'MFA Challenge Required (HTTP 428)',
-          message: data.message,
+          title: 'MFA Required',
+          message: 'Additional verification is required.',
         });
       } else if (status === 403) {
         setStatusBanner({
           type: 'error',
-          title: `Access Denied (HTTP 403 — ${data.error || 'DENY'})`,
-          message: data.message,
+          title: 'Access Denied',
+          message: 'Access was not granted.',
         });
         if (data.sessionRevoked) {
           await loadSessionAndResources();
@@ -178,8 +178,8 @@ export default function App() {
       } else if (status === 503) {
         setStatusBanner({
           type: 'error',
-          title: 'Service Unavailable (HTTP 503 — Fail-Closed)',
-          message: data.message || 'AI risk engine unavailable.',
+          title: 'Service Unavailable',
+          message: 'Access could not be verified right now. Please try again later.',
         });
       } else {
         handleAuthError(err);
@@ -282,31 +282,27 @@ export default function App() {
         <div className="card">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>SESSION ID</div>
-              <code style={{ color: 'var(--cyan)' }}>{session.sessionId}</code>
-            </div>
-            <div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>STATUS</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>SESSION STATUS</div>
               <span className={`badge ${session.status === 'ACTIVE' ? 'badge-allow' : 'badge-deny'}`}>
-                {session.status}
+                {session.status === 'ACTIVE' ? 'Active' : session.status}
               </span>
             </div>
             <div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>MFA</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>MFA VERIFICATION</div>
               <span className={`badge ${user.mfaEnabled ? 'badge-allow' : 'badge-challenge'}`}>
-                {user.mfaEnabled ? 'ENROLLED' : 'NOT ENROLLED'}
+                {user.mfaEnabled ? 'Enrolled' : 'Not Enrolled'}
               </span>
             </div>
             <div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>LATEST RISK SCORE</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>LAST ACTIVITY</div>
               <strong>
-                {session.latestRiskScore !== null && session.latestRiskScore !== undefined
-                  ? session.latestRiskScore.toFixed(3)
-                  : 'N/A'}
+                {session.lastActivityAt
+                  ? new Date(session.lastActivityAt).toLocaleString()
+                  : new Date().toLocaleString()}
               </strong>
             </div>
             <div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>POLICY ACTION</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>ACCESS STATUS</div>
               <span
                 className={`badge ${
                   session.latestPolicyAction === 'ALLOW'
@@ -318,7 +314,13 @@ export default function App() {
                     : 'badge-info'
                 }`}
               >
-                {session.latestPolicyAction || 'PENDING TELEMETRY'}
+                {session.latestPolicyAction === 'ALLOW'
+                  ? 'Access Allowed'
+                  : session.latestPolicyAction === 'CHALLENGE'
+                  ? 'MFA Required'
+                  : session.latestPolicyAction === 'DENY'
+                  ? 'Access Denied'
+                  : 'Verified'}
               </span>
             </div>
           </div>
@@ -351,18 +353,10 @@ export default function App() {
 
       {challenge && (
         <div className="card" style={{ borderColor: 'var(--amber)' }}>
-          <h3 style={{ marginTop: 0, color: 'var(--amber)' }}>Step-Up MFA Verification Required</h3>
-          <p style={{ fontSize: '0.9rem' }}>
-            Challenge ID: <code>{challenge.challengeId}</code> • Risk Score:{' '}
-            <strong>{Number(challenge.riskScore || 0).toFixed(3)}</strong>
+          <h3 style={{ marginTop: 0, color: 'var(--amber)' }}>MFA Required</h3>
+          <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>
+            Additional verification is required to access this resource. Please enter the 6-digit code from your authenticator app.
           </p>
-          {challenge.reasons?.length > 0 && (
-            <ul style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>
-              {challenge.reasons.map((r, idx) => (
-                <li key={idx}>{r}</li>
-              ))}
-            </ul>
-          )}
           {!challenge.mfaEnrolled ? (
             <div>
               <p style={{ color: '#fcd34d' }}>You must enroll TOTP MFA before completing this challenge.</p>
@@ -410,11 +404,52 @@ export default function App() {
 
       {activeResource?.resource && (
         <div className="card" style={{ borderColor: 'var(--green)' }}>
-          <h3 style={{ marginTop: 0, color: 'var(--green)' }}>
-            {activeResource.resource.title} ({activeResource.resource.classification})
-          </h3>
-          <p>{activeResource.resource.summary}</p>
-          <pre>{JSON.stringify(activeResource.resource.content, null, 2)}</pre>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
+            <h3 style={{ margin: 0, color: 'var(--green)' }}>
+              {activeResource.resource.title}
+            </h3>
+            <span className="badge badge-info">{activeResource.resource.classification}</span>
+          </div>
+          <p style={{ color: 'var(--muted)', marginTop: 0 }}>{activeResource.resource.summary}</p>
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: 16, display: 'grid', gap: 16 }}>
+            {typeof activeResource.resource.content === 'string' ? (
+              <p style={{ margin: 0, lineHeight: 1.6 }}>{activeResource.resource.content}</p>
+            ) : activeResource.resource.content && typeof activeResource.resource.content === 'object' ? (
+              Object.entries(activeResource.resource.content).map(([sectionKey, sectionVal]) => (
+                <div key={sectionKey} style={{ background: 'rgba(15, 23, 42, 0.45)', padding: 14, borderRadius: 8, border: '1px solid var(--border)' }}>
+                  <h4 style={{ margin: '0 0 8px 0', color: 'var(--cyan)', textTransform: 'capitalize' }}>
+                    {sectionKey.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').trim()}
+                  </h4>
+                  {Array.isArray(sectionVal) ? (
+                    <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.6 }}>
+                      {sectionVal.map((item, idx) => (
+                        <li key={idx}>
+                          {typeof item === 'object' && item !== null
+                            ? Object.entries(item).map(([k, v]) => `${k}: ${v}`).join(' • ')
+                            : String(item)}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : typeof sectionVal === 'object' && sectionVal !== null ? (
+                    <div style={{ display: 'grid', gap: 6 }}>
+                      {Object.entries(sectionVal).map(([k, v]) => (
+                        <div key={k} style={{ fontSize: '0.92rem' }}>
+                          <strong style={{ textTransform: 'capitalize' }}>
+                            {k.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').trim()}:
+                          </strong>{' '}
+                          <span style={{ color: 'var(--muted)' }}>
+                            {Array.isArray(v) ? v.join(', ') : String(v)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p style={{ margin: 0, lineHeight: 1.6 }}>{String(sectionVal)}</p>
+                  )}
+                </div>
+              ))
+            ) : null}
+          </div>
         </div>
       )}
     </div>
